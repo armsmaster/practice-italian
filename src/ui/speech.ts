@@ -29,3 +29,7 @@ export function speak(text: string) {
   u.rate = 0.95;
   window.speechSynthesis.speak(u);
 }
+
+export function stopSpeaking() {
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+}

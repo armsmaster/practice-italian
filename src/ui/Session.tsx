@@ -8,7 +8,7 @@ import { type ChoiceTask, type InputTask, type MatchTask, MODE_INFO, type Mode, 
 import { capitalize, shuffle } from "../engine/text";
 import type { SessionRecord } from "../store/db";
 import { useApp } from "./AppContext";
-import { speak, useItalianVoice } from "./speech";
+import { speak, stopSpeaking, useItalianVoice } from "./speech";
 
 export interface SessionConfig {
   scope: Scope;
@@ -135,6 +135,22 @@ export function SessionScreen({
     rerender();
   }, [queue]);
 
+  /**
+   * Sound on/off without leaving the session. Off: audio tasks are shown as text, 🔊 and auto-reading disappear.
+   * Stored in settings (the same «Озвучка» switch), so the next sessions stay silent too.
+   */
+  const setSound = useCallback(
+    (on: boolean) => {
+      if (!on) {
+        stopSpeaking();
+        // time spent waiting for a sound that never played does not count
+        if (!feedback) startedAt.current = performance.now();
+      }
+      app.setSettings({ ...app.settings, tts: on });
+    },
+    [app, feedback],
+  );
+
   // Esc leaves the session (answers are already saved)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -164,6 +180,17 @@ export function SessionScreen({
         <span className="muted small nowrap">
           {done + 1} / {total}
         </span>
+        {voice && (
+          <button
+            className="link sound-toggle"
+            onClick={() => setSound(!app.settings.tts)}
+            aria-pressed={!app.settings.tts}
+            title={app.settings.tts ? "Выключить звук" : "Включить звук"}
+          >
+            {app.settings.tts ? "🔊" : "🔇"}
+            <span className="label">{app.settings.tts ? " Звук" : " Без звука"}</span>
+          </button>
+        )}
       </div>
       <div className="session-meta muted small">
         {MODE_INFO[config.mode].title} · {config.focusLabel ?? app.course.scopeLabel(config.scope)}
@@ -177,7 +204,9 @@ export function SessionScreen({
       )}
 
       <div className="card task" key={task.uid}>
-        {task.kind === "choice" && <ChoiceView task={task} feedback={feedback} onAnswer={submit} tts={tts} />}
+        {task.kind === "choice" && (
+          <ChoiceView task={task} feedback={feedback} onAnswer={submit} tts={tts} onCantListen={() => setSound(false)} />
+        )}
         {task.kind === "input" && !(task.mode === "translate" && aloud) && (
           <InputView task={task} feedback={feedback} onAnswer={submit} tts={tts} />
         )}
@@ -329,11 +358,14 @@ function ChoiceView({
   feedback,
   onAnswer,
   tts,
+  onCantListen,
 }: {
   task: ChoiceTask;
   feedback: Feedback | null;
   onAnswer: (o: Outcome, answer: string, check?: CheckResult, chosen?: number) => void;
   tts: boolean;
+  /** «Не могу слушать»: show the word as text and turn the sound off. */
+  onCantListen: () => void;
 }) {
   useEffect(() => {
     if (task.audio && tts) speak(task.prompt);
@@ -360,15 +392,21 @@ function ChoiceView({
     return () => window.removeEventListener("keydown", onKey);
   }, [choose, feedback, task.options.length]);
 
-  const showPrompt = !task.audio || !!feedback || !tts;
+  const listening = !!task.audio && tts;
+  const showPrompt = !listening || !!feedback;
   return (
     <>
-      <div className="hint">{task.hint}</div>
+      <div className="hint">{listening ? task.hint : "Выберите перевод"}</div>
       <div className="prompt" lang={task.promptIt ? "it" : "en"}>
-        {task.audio && tts && <SpeakButton text={task.prompt} />}
+        {listening && <SpeakButton text={task.prompt} />}
         {showPrompt && <span>{task.prompt}</span>}
         {!task.audio && task.promptIt && tts && <SpeakButton text={task.prompt.replace(/_+/g, "")} />}
       </div>
+      {listening && !feedback && (
+        <button className="link cant-listen small" onClick={onCantListen}>
+          Не могу слушать — показать текстом
+        </button>
+      )}
       <div className="options">
         {task.options.map((o, i) => {
           let cls = "opt";

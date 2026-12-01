@@ -374,6 +374,19 @@ button:disabled {
 .session-meta {
   margin-bottom: 12px;
 }
+.sound-toggle {
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+@media (max-width: 480px) {
+  .sound-toggle .label {
+    display: none;
+  }
+}
+.cant-listen {
+  display: block;
+  margin: -6px 0 12px;
+}
 .aloud-toggle {
   display: inline-flex;
   gap: 6px;
