@@ -1,0 +1,31 @@
+# Unit 7 · Say what you study
+Do you speak English? | Parli inglese?
+Yes, I speak English and French. | Sì, parlo inglese e francese.
+I study music. | Studio musica.
+Do you study art? | Studi arte?
+I speak Italian and Spanish. | Parlo italiano e spagnolo.
+Do you speak German or French? | Parli tedesco o francese?
+I study with Anna. | Studio con Anna.
+I study in the library. | Studio in biblioteca.
+Do you study in the library? | Studi in biblioteca?
+Wow, you speak Chinese! | Wow, parli cinese!
+I speak Spanish with Marco. | Parlo spagnolo con Marco.
+Do you speak Italian? | Parli italiano?
+I study Chinese in a school. | Studio cinese in una scuola.
+Fantastic! You speak German! | Fantastico! Parli tedesco!
+I study art and music. | Studio arte e musica.
+Do you study German or English? | Studi tedesco o inglese?
+I speak French with Sara. | Parlo francese con Sara.
+Yes, I study Spanish. | Sì, studio spagnolo.
+No, I speak English. | No, parlo inglese.
+Do you study with Luca? | Studi con Luca?
+I study Italian with Giulia. | Studio italiano con Giulia.
+Wow, that's fantastic! | Wow, è fantastico!
+I'm from Berlin, I speak German. | Sono di Berlino, parlo tedesco.
+I study music with Paolo. | Studio musica con Paolo.
+Do you study in a school? | Studi in una scuola?
+I speak Chinese and English. | Parlo cinese e inglese.
+Do you speak Spanish with Maria? | Parli spagnolo con Maria?
+I study in a library. | Studio in una biblioteca.
+I study English with a girl. | Studio inglese con una ragazza.
+Do you speak Italian with Marco? | Parli italiano con Marco?

@@ -1,0 +1,31 @@
+# Unit 6 · Name places nearby
+There's a bank there. | Lì c'è una banca. || C'è una banca lì.
+There's a park here. | Qui c'è un parco. || C'è un parco qui.
+Is there a pharmacy here? | C'è una farmacia qui? || Qui c'è una farmacia?
+Is there a hotel here? | C'è un hotel qui? || Qui c'è un hotel?
+There's a museum there. | Lì c'è un museo. || C'è un museo lì.
+There's a restaurant and a bakery. | C'è un ristorante e un panificio.
+Is there an ice cream shop here? | C'è una gelateria qui? || Qui c'è una gelateria?
+Yes, there's a school there. | Sì, lì c'è una scuola. || Sì, c'è una scuola lì.
+There's a library and a theater. | C'è una biblioteca e un teatro.
+Is there a shop here? | C'è un negozio qui? || Qui c'è un negozio?
+There's a square there. | Lì c'è una piazza. || C'è una piazza lì.
+Is there a bank or a pharmacy? | C'è una banca o una farmacia?
+There's a theater here, right? | Qui c'è un teatro, vero? || C'è un teatro qui, vero?
+Ah, there's an ice cream shop! | Ah, c'è una gelateria!
+Is there a bakery here? | C'è un panificio qui? || Qui c'è un panificio?
+There is a school and a park. | C'è una scuola e un parco.
+Yes, there's a hotel here. | Sì, qui c'è un hotel. || Sì, c'è un hotel qui.
+Is there a museum or a theater? | C'è un museo o un teatro?
+There's a restaurant there. | Lì c'è un ristorante. || C'è un ristorante lì.
+Is there a library here? | C'è una biblioteca qui? || Qui c'è una biblioteca?
+Is there a shop there? | C'è un negozio lì? || Lì c'è un negozio?
+There's a pharmacy and a bank. | C'è una farmacia e una banca.
+Is there a square here? | C'è una piazza qui? || Qui c'è una piazza?
+Is there a park there? | C'è un parco lì? || Lì c'è un parco?
+There's a perfect hotel here. | Qui c'è un hotel perfetto. || C'è un hotel perfetto qui.
+Is there a bakery or an ice cream shop? | C'è un panificio o una gelateria?
+Good morning, is there a bank here? | Buongiorno, c'è una banca qui? || Buongiorno, qui c'è una banca?
+A shop, a bank and a school. | Un negozio, una banca e una scuola.
+There's a museum here, right? | Qui c'è un museo, vero? || C'è un museo qui, vero?
+Yes, there's a theater there. | Sì, lì c'è un teatro. || Sì, c'è un teatro lì.

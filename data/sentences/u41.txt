@@ -1,0 +1,31 @@
+# Unit 41 · Describe your neighborhood
+This bridge is very old. | Questo ponte è molto vecchio.
+These buildings are modern. | Questi edifici sono moderni.
+This road is dangerous. | Questa strada è pericolosa.
+These fountains are beautiful. | Queste fontane sono belle.
+At what time does the bookstore open? | A che ora apre la libreria?
+The pizzeria is closed today. | La pizzeria è chiusa oggi. || Oggi la pizzeria è chiusa.
+The park opens at eight. | Il parco apre alle otto.
+Where is the bus stop? | Dov'è la fermata dell'autobus? || Dove è la fermata dell'autobus?
+This neighborhood is quiet. | Questo quartiere è tranquillo.
+The parking lot is full. | Il parcheggio è pieno.
+There are many animals in the woods. | Nel bosco ci sono molti animali. || Ci sono molti animali nel bosco.
+This street is closed. | Questa strada è chiusa.
+What time does the shop close? | A che ora chiude il negozio?
+These animals are dangerous. | Questi animali sono pericolosi.
+The woods are quiet. | Il bosco è tranquillo.
+Is the bookstore open? | La libreria è aperta?
+This pizzeria is very good. | Questa pizzeria è molto buona.
+We open the windows. | Apriamo le finestre.
+These streets are quiet. | Queste strade sono tranquille.
+The bus stop is near the bridge. | La fermata dell'autobus è vicino al ponte.
+This building is a library. | Questo edificio è una biblioteca.
+The fountain is in the square. | La fontana è in piazza. || La fontana è nella piazza.
+At what time do you open? (pl.) | A che ora aprite?
+This parking lot is expensive. | Questo parcheggio è caro.
+The bridge is closed. | Il ponte è chiuso.
+These bookstores are open on Sunday. | Queste librerie sono aperte la domenica. || Queste librerie sono aperte domenica.
+I open the door. | Apro la porta.
+This animal is very big. | Questo animale è molto grande.
+The road to the woods is dangerous. | La strada per il bosco è pericolosa.
+This city is quiet. | Questa città è tranquilla.

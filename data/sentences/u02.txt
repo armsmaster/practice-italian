@@ -1,0 +1,31 @@
+# Unit 2 · Greet and say goodbye
+Good morning, I'm Marco. | Buongiorno, sono Marco.
+Good morning, I'm Anna. Nice to meet you! | Buongiorno, sono Anna. Piacere!
+Hello, I'm Luca. | Salve, sono Luca.
+Hello! How's it going? | Salve! Come va?
+Good morning! How's it going? | Buongiorno! Come va?
+Well, thank you! | Bene, grazie!
+Fine, thank you. See you soon! | Bene, grazie. A presto!
+I'm Giulia. Nice to meet you! | Sono Giulia. Piacere!
+Nice to meet you, I'm Paolo. | Piacere, sono Paolo.
+See you soon, Marco! | A presto, Marco!
+Goodbye, see you soon! | Arrivederci, a presto!
+Thank you, see you soon! | Grazie, a presto!
+Good morning! I'm Maria. | Buongiorno! Sono Maria.
+How's it going, Anna? | Come va, Anna?
+Good morning, Luca! How's it going? | Buongiorno, Luca! Come va?
+Fine, thank you! Goodbye! | Bene, grazie! Arrivederci!
+I'm Marco. A coffee, please. | Sono Marco. Un caffè, per favore.
+Hello, Giulia! How's it going? | Salve, Giulia! Come va?
+Perfect, thank you! See you soon! | Perfetto, grazie! A presto!
+Good morning, a tea, please. | Buongiorno, un tè, per favore.
+Good morning, a cappuccino, please. | Buongiorno, un cappuccino, per favore.
+Good morning, I'm Elena. Nice to meet you. | Buongiorno, sono Elena. Piacere.
+Nice to meet you! I'm Matteo. | Piacere! Sono Matteo.
+Well, thanks. See you soon, Paolo! | Bene, grazie. A presto, Paolo!
+Hello, how's it going? | Salve, come va?
+Good morning! An ice cream, please. | Buongiorno! Un gelato, per favore.
+Goodbye, Anna! See you soon! | Arrivederci, Anna! A presto!
+Thank you, Marco! Goodbye! | Grazie, Marco! Arrivederci!
+I'm Laura, nice to meet you! | Sono Laura, piacere!
+Good morning, Sara! See you soon! | Buongiorno, Sara! A presto!

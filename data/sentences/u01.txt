@@ -1,0 +1,31 @@
+# Unit 1 · Order at a café
+A coffee, please. | Un caffè, per favore.
+A tea, please. | Un tè, per favore.
+An ice cream, please. | Un gelato, per favore.
+A croissant, please. | Un cornetto, per favore.
+A cappuccino, please. | Un cappuccino, per favore.
+A coffee and a croissant. | Un caffè e un cornetto.
+A tea and an ice cream. | Un tè e un gelato.
+A cappuccino or a tea? | Un cappuccino o un tè?
+A coffee or a tea? | Un caffè o un tè?
+An ice cream or a croissant? | Un gelato o un cornetto?
+Hello, a coffee, please. | Salve, un caffè, per favore.
+Hello, a tea, please. | Salve, un tè, per favore.
+Perfect, thank you! Goodbye! | Perfetto, grazie! Arrivederci!
+A cappuccino and a croissant, please. | Un cappuccino e un cornetto, per favore.
+A tea and a croissant, please. | Un tè e un cornetto, per favore.
+An ice cream and a coffee, please. | Un gelato e un caffè, per favore.
+Thank you, goodbye! | Grazie, arrivederci!
+Hello! A cappuccino, please. | Salve! Un cappuccino, per favore.
+A coffee? Perfect, thank you. | Un caffè? Perfetto, grazie.
+A tea or a coffee? | Un tè o un caffè?
+A croissant or an ice cream? | Un cornetto o un gelato?
+A cappuccino or a coffee? | Un cappuccino o un caffè?
+A croissant and a tea, please. | Un cornetto e un tè, per favore.
+A coffee and an ice cream, please. | Un caffè e un gelato, per favore.
+Hello, an ice cream, please! | Salve, un gelato, per favore!
+A croissant? Perfect! Thank you. | Un cornetto? Perfetto! Grazie.
+A tea, thank you. Goodbye! | Un tè, grazie. Arrivederci!
+An ice cream or a cappuccino? | Un gelato o un cappuccino?
+A coffee and a cappuccino, please. | Un caffè e un cappuccino, per favore.
+Hello! A croissant and a coffee. | Salve! Un cornetto e un caffè.

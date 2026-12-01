@@ -1,0 +1,31 @@
+# Unit 9 · Ask for a hat or dress
+The sweater is yellow. | Il maglione è giallo.
+The jacket is black and expensive. | La giacca è nera e cara.
+Excuse me, where is the fitting room? | Scusi, dov'è il camerino?
+Where is the checkout? | Dov'è la cassa?
+The dress is white. | Il vestito è bianco.
+The skirt is red. | La gonna è rossa.
+The hat is cheap. | Il cappello è economico.
+The T-shirt is cute. | La maglietta è carina.
+The shoe is white. | La scarpa è bianca.
+Thank you! You're welcome! | Grazie! Prego!
+OK, thank you! | Va bene, grazie!
+Is the jacket expensive? | La giacca è cara?
+The red dress is cute. | Il vestito rosso è carino.
+The black hat is expensive. | Il cappello nero è caro.
+Excuse me, where is the jacket? | Scusi, dov'è la giacca?
+The white T-shirt is cheap. | La maglietta bianca è economica.
+The yellow skirt is cute. | La gonna gialla è carina.
+Is the sweater cheap? | Il maglione è economico?
+The shoe is black. | La scarpa è nera.
+Where is the red hat? | Dov'è il cappello rosso?
+The dress is cute and cheap. | Il vestito è carino ed economico. || Il vestito è carino e economico.
+The jacket is yellow, right? | La giacca è gialla, vero?
+OK, the black skirt. | Va bene, la gonna nera.
+I need a jacket. | Ho bisogno di una giacca.
+Do you need a hat? | Hai bisogno di un cappello?
+The sweater is red and white. | Il maglione è rosso e bianco.
+The checkout is there. | La cassa è lì.
+The fitting room is here. | Il camerino è qui.
+Excuse me, is the T-shirt expensive? | Scusi, la maglietta è cara?
+The white shoe is expensive. | La scarpa bianca è cara.

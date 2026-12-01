@@ -1,0 +1,31 @@
+# Unit 8 · Ask for fruit at the market
+I need two carrots. | Ho bisogno di due carote.
+I need three apples. | Ho bisogno di tre mele.
+There are three pears and a grapefruit. | Ci sono tre pere e un pompelmo.
+There are two bananas. | Ci sono due banane.
+Do you need a cucumber? | Hai bisogno di un cetriolo?
+A pear and a tangerine, please. | Una pera e un mandarino, per favore.
+I also need two tomatoes. | Ho bisogno anche di due pomodori. || Ho anche bisogno di due pomodori.
+Of course! There are strawberries too. | Certo! Ci sono anche fragole.
+There's a market here. | Qui c'è un mercato. || C'è un mercato qui.
+Now I need three bananas. | Ora ho bisogno di tre banane.
+An apple, then a pear. | Una mela, poi una pera.
+Do you need blueberries? | Hai bisogno di mirtilli?
+Yes, I need strawberries. | Sì, ho bisogno di fragole.
+There are two cucumbers and three carrots. | Ci sono due cetrioli e tre carote.
+Is there a market here? | C'è un mercato qui? || Qui c'è un mercato?
+Of course, there are tangerines. | Certo, ci sono mandarini.
+I need two grapefruits. | Ho bisogno di due pompelmi.
+There are three tomatoes. | Ci sono tre pomodori.
+Two apples and a pear, please. | Due mele e una pera, per favore.
+Do you need a carrot? | Hai bisogno di una carota?
+I also need a cucumber. | Ho bisogno anche di un cetriolo. || Ho anche bisogno di un cetriolo.
+Are there strawberries? | Ci sono fragole?
+Are there blueberries here? | Ci sono mirtilli qui? || Qui ci sono mirtilli?
+Now there are two apples. | Ora ci sono due mele.
+A banana, then a tangerine. | Una banana, poi un mandarino.
+Do you need two pears? | Hai bisogno di due pere?
+There are two pears and a banana. | Ci sono due pere e una banana.
+I need a tomato, please. | Ho bisogno di un pomodoro, per favore.
+Of course, I need apples too. | Certo, ho bisogno anche di mele. || Certo, ho anche bisogno di mele.
+Is there a bakery and a market? | C'è un panificio e un mercato?

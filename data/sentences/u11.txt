@@ -1,0 +1,31 @@
+# Unit 11 · Order food and drinks
+The meatballs are good. | Le polpette sono buone.
+Chicken is good. | Il pollo è buono.
+I'd like two cold drinks. | Vorrei due bibite fredde.
+The bill, please. | Il conto, per favore.
+I'd like a pizza, please. | Vorrei una pizza, per favore.
+The sandwiches are cold. | I panini sono freddi.
+Here's the bill. | Ecco il conto.
+I'd like a cake. | Vorrei una torta.
+The cookies are good. | I biscotti sono buoni.
+Pizza is good. | La pizza è buona.
+The potatoes are cold. | Le patate sono fredde.
+I'd like a sandwich and a drink. | Vorrei un panino e una bibita.
+The beans are good. | I fagioli sono buoni.
+Is the meat good? | La carne è buona?
+Here are the sandwiches. | Ecco i panini.
+The desserts are good. | I dolci sono buoni.
+I'd like a cold drink. | Vorrei una bibita fredda.
+The cakes are good. | Le torte sono buone.
+Here are two coffees. | Ecco due caffè.
+The meat is cold. | La carne è fredda.
+I'd like three cookies, please. | Vorrei tre biscotti, per favore.
+Here's a cold drink. | Ecco una bibita fredda.
+The pizzas are cold. | Le pizze sono fredde.
+Is the chicken cold? | Il pollo è freddo?
+I'd like a dessert. | Vorrei un dolce.
+Here are the meatballs. | Ecco le polpette.
+Cake is good. | La torta è buona.
+The tomatoes are red. | I pomodori sono rossi.
+The apples are good. | Le mele sono buone.
+I'd like the bill, please. | Vorrei il conto, per favore.

@@ -1,0 +1,31 @@
+# Unit 21 · Shop for clothing items
+How much is the ring? | Quanto costa l'anello?
+How much are the gloves? | Quanto costano i guanti?
+The boots are on sale. | Gli stivali sono in offerta.
+The ring costs ten euros. | L'anello costa dieci euro.
+I want the pink belt. | Voglio la cintura rosa.
+The socks cost four euros. | I calzini costano quattro euro.
+I want to pay. | Voglio pagare.
+The receipts are here. | Gli scontrini sono qui.
+The pants are brown. | I pantaloni sono marroni.
+How much are the backpacks? | Quanto costano gli zaini?
+The purple gloves are on sale. | I guanti viola sono in offerta.
+I want an orange sweater. | Voglio un maglione arancione.
+Five euros, please. | Cinque euro, per favore.
+The mirrors are big. | Gli specchi sono grandi.
+How much is the brown belt? | Quanto costa la cintura marrone?
+I pay ten euros. | Pago dieci euro.
+The pants cost five euros. | I pantaloni costano cinque euro.
+I want four socks. | Voglio quattro calzini.
+The students are nice. | Gli studenti sono simpatici.
+The umbrellas are on sale. | Gli ombrelli sono in offerta.
+Is the ring on sale? | L'anello è in offerta?
+The purple shirt is expensive. | La camicia viola è cara.
+How much are the pants? | Quanto costano i pantaloni?
+We pay together. | Paghiamo insieme.
+The orange gloves cost ten euros. | I guanti arancioni costano dieci euro.
+I want the pink shirt. | Voglio la camicia rosa.
+The stadiums are big. | Gli stadi sono grandi.
+The airports are far. | Gli aeroporti sono lontani.
+The rings are expensive. | Gli anelli sono cari.
+How much is the backpack? | Quanto costa lo zaino?

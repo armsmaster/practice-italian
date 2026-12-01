@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр итальянского к Duolingo — концепция и ТЗ</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1d2125; --muted:#5b6670; --line:#e2e6e9; --soft:#f5f7f8;
+  --accent:#0f7b5f; --accent-soft:#e9f5f0;
+  --ok:#1a7f37; --ok-soft:#e6f4ea;
+  --warn:#8a5a00; --warn-soft:#fff3d4;
+  --bad:#c62828; --bad-soft:#fdecec;
+  --code:#f3f4f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181b; --fg:#e7eaee; --muted:#9aa5b1; --line:#2c3238; --soft:#1d2226;
+    --accent:#4cc39a; --accent-soft:#16302a;
+    --ok:#57c27a; --ok-soft:#173222;
+    --warn:#e3b341; --warn-soft:#3a2f12;
+    --bad:#ff7b72; --bad-soft:#3d1c1c;
+    --code:#1f2428;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+main{max-width:800px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:1.45rem;line-height:1.3;margin:56px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:1.12rem;line-height:1.35;margin:32px 0 10px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.4em}
+li{margin:0 0 6px}
+a{color:var(--accent)}
+.subtitle{color:var(--muted);margin:0 0 18px}
+.lead{font-size:1.06rem}
+.it{font-style:italic}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+.summary{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:18px 22px;margin:24px 0}
+.summary h2{border:0;margin:0 0 10px;padding:0;font-size:1.15rem}
+.summary ul{margin:0}
+
+nav.toc{margin:28px 0 8px}
+nav.toc h2{border:0;margin:0 0 8px;padding:0;font-size:1rem;color:var(--muted);font-weight:600}
+nav.toc ol{margin:0;padding-left:1.4em}
+@media (min-width:720px){nav.toc ol{columns:2;column-gap:40px}}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.nowrap,th.nowrap{white-space:nowrap}
+
+.example{background:var(--soft);border-radius:10px;padding:16px 20px;margin:16px 0 22px}
+.example .tag{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.example p:last-child{margin-bottom:0}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 22px}
+.flow .step{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.flow .step b{color:var(--accent);margin-right:6px}
+.flow .arrow{color:var(--muted)}
+
+.mock{border:1px solid var(--line);border-radius:14px;padding:16px 20px 18px;max-width:480px;margin:12px 0 22px;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.mock .label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.mock .hint{color:var(--muted);font-size:.9rem;margin-bottom:2px}
+.mock .prompt{font-size:1.35rem;font-weight:600;margin-bottom:12px}
+.mock .options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mock .opt{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.95rem}
+.mock .opt.correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.mock .input{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:1.05rem;margin-bottom:8px;background:var(--soft)}
+.mock .accents{display:flex;gap:6px;margin-bottom:10px}
+.mock .accents span{border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:.95rem}
+.mock .verdict{border-radius:8px;padding:8px 12px;font-size:.95rem}
+.mock .verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.mock .verdict.bad{background:var(--bad-soft)}
+.mock .verdict.bad b{color:var(--bad)}
+.mock .diff{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}
+.mock .diff span.k{color:var(--muted);font-size:.88rem}
+.extra{background:var(--bg);color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:0 5px;font-weight:600}
+.mock .verdict.bad b.right{color:var(--ok)}
+.nw{white-space:nowrap}
+td[lang="it"],td [lang="it"]{font-style:italic}
+@media (max-width:600px){table{font-size:.86rem} th,td{padding:6px 8px}}
+
+.badge{display:inline-block;border-radius:6px;padding:0 7px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+
+.dodont{margin:10px 0 18px;padding:0;list-style:none}
+.dodont li{padding-left:1.7em;position:relative}
+.dodont li.do::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.dodont li.dont::before{content:"✗";position:absolute;left:0;color:var(--bad);font-weight:700}
+
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:.84rem;line-height:1.5;margin:10px 0 18px}
+pre code{background:none;padding:0;font-size:inherit}
+
+ul.check{list-style:none;padding-left:0}
+ul.check li{margin-bottom:8px}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check label > span{flex:1;min-width:0}
+ul.check input{margin-top:.35em;flex:none;width:16px;height:16px}
+
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+@media print{
+  html{font-size:12pt}
+  main{max-width:none;padding:0}
+  nav.toc{display:none}
+  h2,h3{break-after:avoid}
+  .mock,.example,table,pre,.summary{break-inside:avoid}
+  .mock{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Тренажёр итальянского к Duolingo</h1>
+  <p class="subtitle">Концепция и техническое задание · версия 1 · 1 декабря 2026</p>
+  <p class="lead">Документ для разработчика: что строим, зачем, как это работает и как проверить результат. Цифры о курсе — из аккаунта Duolingo ученика.</p>
+</header>
+
+<section class="summary" aria-label="Коротко">
+  <h2>Коротко</h2>
+  <ul>
+    <li><b>Что это.</b> Веб-приложение для тренировки итальянского. Оно берёт только то, что ученик уже прошёл в Duolingo: 44 юнита, 802 слова и 101 грамматическую тему.</li>
+    <li><b>Зачем.</b> Довести пройденные слова и правила до автоматизма и научиться быстро переводить фразы с английского на итальянский — на этом держится беглая речь.</li>
+    <li><b>Как.</b> Ученик выбирает секцию и режим, 5 минут решает задания одно за другим и видит итог. Сессий — сколько угодно.</li>
+    <li><b>Главная механика.</b> Приложение записывает каждый ответ и чаще даёт слова, темы и правила, в которых ученик ошибается или отвечает медленно.</li>
+  </ul>
+</section>
+
+<nav class="toc" aria-label="Содержание">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#goal">Зачем: довести пройденное до автоматизма</a></li>
+    <li><a href="#flow">Тренировка: секция → режим → 5 минут</a></li>
+    <li><a href="#modes">Четыре режима</a></li>
+    <li><a href="#session">Сессия рассчитана на 5 минут</a></li>
+    <li><a href="#priority">Приложение чаще даёт то, что хромает</a></li>
+    <li><a href="#check">Проверка ответа: верно, почти или ошибка</a></li>
+    <li><a href="#data">Данные: программа есть, банк фраз сделать</a></li>
+    <li><a href="#screens">Экраны</a></li>
+    <li><a href="#tech">Техника и допущения</a></li>
+    <li><a href="#out">Что не входит в первую версию</a></li>
+    <li><a href="#accept">Критерии приёмки</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="goal">
+<h2>1. Зачем: довести пройденное в Duolingo до автоматизма</h2>
+
+<p>Ученик проходит курс Duolingo «Italian for English speakers». В курсе 8 секций — по уровням, от вводного до B2. Внутри секций — юниты, тематические блоки вроде «Order food and drinks». Всего юнитов 1030. Ученик сейчас на 44-м: позади секции 1 и 2 и три юнита секции 3.</p>
+
+<p>Duolingo знакомит со словами и правилами. Тренажёр закрепляет их до автоматизма — так, чтобы ученик не вспоминал, а знал:</p>
+<ul>
+  <li><b>Слова.</b> Ученик сразу вспоминает слово и пишет его с правильным артиклем и ударением. На «the backpack» — сразу <span class="it" lang="it">lo zaino</span>, а не <span class="it" lang="it">il zaino</span>.</li>
+  <li><b>Грамматика.</b> Артикли, род и число, спряжения, притяжательные, предлоги срабатывают с первой попытки. «My father» — сразу <span class="it" lang="it">mio padre</span>, без артикля.</li>
+  <li><b>Перевод с английского.</b> Ученик видит английскую фразу и за секунды собирает итальянскую. Так он учится быстро строить предложения, а значит — быстро говорить.</li>
+</ul>
+
+<p><b>Как понять, что цель достигнута.</b> Слово или правило выучено, когда ученик несколько раз подряд, с перерывами в несколько дней, ответил верно и быстро. Уровни — в <a href="#priority">разделе 5</a>. Экран прогресса показывает долю выученного по секциям и среднее время на фразу в переводе. Доля растёт, время падает — тренажёр работает.</p>
+
+<h3>Чего тренажёр не делает</h3>
+<ul>
+  <li><b>Не учит новому.</b> В заданиях только слова и правила пройденных юнитов. Новый юнит появляется в тренажёре, когда ученик прошёл его в Duolingo и обновил файл программы (<a href="#data">раздел 7</a>).</li>
+  <li><b>Не заменяет Duolingo.</b> Знакомство с новым материалом, истории и разговорные задания остаются там.</li>
+  <li><b>Не держит на крючке.</b> Нет серий дней, лиг, сердечек и дневных лимитов. Тренироваться можно сколько угодно, остановиться — в любой момент.</li>
+  <li><b>Не требует аккаунта.</b> Данные хранятся на устройстве ученика, сервер не нужен.</li>
+</ul>
+</section>
+
+<!-- 2 -->
+<section id="flow">
+<h2>2. Тренировка: секция → режим → 5 минут заданий</h2>
+
+<p>Ученик выбирает секцию и режим, нажимает «Начать» и решает задания одно за другим. Через 5 минут — итог и выбор: ещё сессия или хватит.</p>
+
+<div class="flow" role="img" aria-label="Схема тренировки">
+  <div class="step"><b>1</b>Секция</div><div class="arrow">→</div>
+  <div class="step"><b>2</b>Режим</div><div class="arrow">→</div>
+  <div class="step"><b>3</b>5 минут заданий</div><div class="arrow">→</div>
+  <div class="step"><b>4</b>Итог</div><div class="arrow">→</div>
+  <div class="step"><b>5</b>Ещё 5 минут или выход</div>
+</div>
+
+<div class="example">
+  <div class="tag">Пример сессии</div>
+  <p>У ученика есть 5 минут. Он выбирает «Секция 2» и режим «Перевод с английского». Приложение собирает 10 фраз: часть — с темами, где он недавно ошибался, остальные — на повторение и из тех, что он ещё не тренировал.</p>
+  <p>Первая фраза — «We want to pay by credit card». Ученик печатает <span class="it" lang="it">Vogliamo pagare con la carta di credito</span> — верно, за 7 секунд.</p>
+  <p>Вторая — «My father is tall». Ученик пишет <span class="it" lang="it">Il mio padre è alto</span>. Приложение подсвечивает лишнее <span class="it" lang="it">Il</span>, показывает правильный ответ <span class="it" lang="it">Mio padre è alto</span> и правило в одну строку: с одним родственником артикль перед притяжательным не ставится. Через несколько заданий эта фраза вернётся.</p>
+  <p>Через 5 минут — итог: 9 из 10 верно, дольше всего ученик думал над фразами с <span class="it" lang="it">dovere</span>. Тема «притяжательные с родственниками» попадает в список «Хромает», и следующие сессии дают её чаще. Ученик жмёт «Ещё 5 минут» или закрывает приложение.</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="modes">
+<h2>3. Четыре режима: узнать, вспомнить, перевести, применить правило</h2>
+
+<p>Режимы различаются тем, что ученик делает с материалом. Все четыре берут задания из выбранной секции: в секции 1 нет слов и правил из секции 2.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Режим</th><th>Что тренирует</th><th>Как отвечает ученик</th><th>Откуда задания</th></tr></thead>
+  <tbody>
+    <tr><td>Словарный запас</td><td>Узнавать слово и его значение</td><td>Выбирает из 4 вариантов, соединяет пары</td><td>802 слова программы</td></tr>
+    <tr><td>Active recall</td><td>Вспоминать слово без подсказки</td><td>Печатает итальянское слово</td><td>747 слов: все, кроме служебных</td></tr>
+    <tr><td>Перевод с английского</td><td>Быстро собирать фразу</td><td>Печатает фразу или говорит вслух</td><td>Банк фраз: 30 на каждый юнит</td></tr>
+    <tr><td>Грамматика</td><td>Применять правило без раздумий</td><td>Выбирает форму или вписывает её</td><td>Генераторы по правилам и слова программы</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>3.1. Словарный запас — узнать слово</h3>
+<p><b>Что тренирует.</b> Связь «итальянское слово — значение — звучание». Это самый лёгкий режим: для разминки и для слов, которые пока путаются.</p>
+<div class="mock" aria-label="Пример задания: словарный запас">
+  <div class="label">Пример задания</div>
+  <div class="hint">Выберите перевод</div>
+  <div class="prompt"><span lang="it">giacca</span> 🔊</div>
+  <div class="options">
+    <span class="opt">1 · coat</span><span class="opt correct">2 · jacket</span><span class="opt">3 · skirt</span><span class="opt">4 · sweater</span>
+  </div>
+</div>
+<p><b>Типы заданий.</b></p>
+<ul>
+  <li>Итальянское слово → выбрать английский перевод из 4.</li>
+  <li>Английское слово → выбрать итальянское из 4.</li>
+  <li>Прослушать слово → выбрать перевод.</li>
+  <li>Соединить 5 пар «итальянский — английский».</li>
+</ul>
+<p><b>Неверные варианты</b> приложение берёт из той же части речи и той же темы. Иначе ответ угадывается без знания слова:</p>
+<ul class="dodont">
+  <li class="do"><span class="it" lang="it">giacca</span>: coat, jacket, skirt, sweater — все варианты из одежды.</li>
+  <li class="dont"><span class="it" lang="it">giacca</span>: jacket, Monday, to swim, five — ответ виден сразу.</li>
+</ul>
+<p><b>Как отвечает.</b> Кликом или клавишами 1–4.</p>
+
+<h3>3.2. Active recall — вспомнить и написать</h3>
+<p><b>Что тренирует.</b> Active recall — активное припоминание: ученик достаёт слово из памяти без вариантов ответа, как в разговоре.</p>
+<div class="mock" aria-label="Пример задания: active recall">
+  <div class="label">Пример задания</div>
+  <div class="hint">Напишите по-итальянски</div>
+  <div class="prompt">the backpack</div>
+  <div class="input" lang="it">lo zaino</div>
+  <div class="accents" aria-label="Кнопки ударений"><span>à</span><span>è</span><span>é</span><span>ì</span><span>ò</span><span>ù</span></div>
+  <div class="verdict ok">✓ Верно · 4 с</div>
+</div>
+<p><b>Типы заданий.</b></p>
+<ul>
+  <li>Английское слово → напечатать итальянское. Существительное — с артиклем: «the backpack» → <span class="it" lang="it">lo zaino</span>. Артикль показывает, помнит ли ученик род.</li>
+  <li>Форма глагола: «we have to» → <span class="it" lang="it">dobbiamo</span>.</li>
+  <li>По желанию — подсказка на русском вместо английского. Русские переводы есть в файле программы.</li>
+</ul>
+<p><b>Что не попадает в режим.</b> Артикли, предлоги, союзы, указательные и притяжательные слова — 55 из 802. Их форма зависит от соседних слов, поэтому их тренируют «Грамматика» и «Перевод».</p>
+<p><b>Как отвечает.</b> Печатает ответ. Кнопки à è é ì ò ù вставляют букву с ударением в позицию курсора. Кнопка «Не знаю» сразу показывает ответ: это полезнее, чем угадывать.</p>
+
+<h3>3.3. Перевод фраз с английского на итальянский</h3>
+<p><b>Что тренирует.</b> Быстро строить фразу из знакомых слов и правил. В разговоре нет вариантов ответа, поэтому этот режим ближе всего к живой речи.</p>
+<div class="mock" aria-label="Пример задания: перевод">
+  <div class="label">Пример задания после ошибки</div>
+  <div class="hint">Переведите на итальянский</div>
+  <div class="prompt">My father is tall.</div>
+  <div class="input" lang="it">Il mio padre è alto</div>
+  <div class="verdict bad"><b>✗ Ошибка</b>
+    <div class="diff"><span class="k">Ваш ответ</span><span lang="it"><span class="extra">Il</span> mio padre è alto</span><span class="k">Правильно</span><b class="right" lang="it">Mio padre è alto.</b></div>
+    <span class="small">С одним родственником артикль перед притяжательным не ставится.</span></div>
+</div>
+<p><b>Задание.</b> Английская фраза из 3–9 слов → напечатать по-итальянски. Приложение записывает время ответа, но не ограничивает его.</p>
+<p><b>Пометки снимают двусмысленность.</b> По умолчанию «you» — это <span class="it" lang="it">tu</span>, а говорящий — мужчина. Остальное показывают пометки: (pl.) — <span class="it" lang="it">voi</span>, (formal) — <span class="it" lang="it">Lei</span>, (f.) — женский род. Например, «Are you tired? (f.)» → <span class="it" lang="it">Sei stanca?</span></p>
+<p><b>Режим «Вслух».</b> Переключатель над заданием. Ученик проговаривает перевод, жмёт «Показать ответ» и сам отмечает «Сказал верно» или «Ошибся». Это быстрее печати и тренирует именно речь.</p>
+<p><b>Откуда задания.</b> Из банка фраз: по 30 на каждый пройденный юнит, около 1300 на 44 юнита. Требования к банку — в <a href="#data">разделе 7</a>.</p>
+
+<h3>3.4. Грамматика — применить правило</h3>
+<p><b>Что тренирует.</b> Правила из гайдбуков Duolingo — пока они не начнут срабатывать без раздумий.</p>
+<div class="mock" aria-label="Пример задания: грамматика">
+  <div class="label">Пример задания</div>
+  <div class="hint">Выберите артикль</div>
+  <div class="prompt"><span lang="it">___ zaino</span></div>
+  <div class="options"><span class="opt" lang="it">il</span><span class="opt correct" lang="it">lo</span><span class="opt" lang="it">la</span><span class="opt" lang="it">l'</span></div>
+  <div class="verdict ok">✓ Верно · 2 с</div>
+</div>
+<p><b>Типы заданий.</b></p>
+<ul>
+  <li>Выбрать форму: <span class="it" lang="it">___ zaino</span> → il / lo / la / l'.</li>
+  <li>Вписать форму глагола: <span class="it" lang="it">Noi ___ (parlare) italiano</span> → <span class="it" lang="it">parliamo</span>.</li>
+  <li>Поставить во множественное число: <span class="it" lang="it">il panino</span> → <span class="it" lang="it">i panini</span>.</li>
+  <li>Согласовать: <span class="it" lang="it">La giacca è ___ (nero)</span> → <span class="it" lang="it">nera</span>.</li>
+</ul>
+<p><b>Откуда задания.</b> Генератор берёт слово из программы — существительное с родом, глагол, прилагательное — и строит задание по правилу. Поэтому задания не кончаются. После ошибки приложение показывает правило в одну строку и таблицу из справочника.</p>
+<p><b>Концепция</b> — правило, которое тренирует задание. Секция ограничивает концепции: в секции 1 будут артикли <span class="it" lang="it">un/una</span> и <span class="it" lang="it">il/la</span>, но не спряжение на <span class="nw">-ere</span>.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Концепция</th><th>Что проверяет задание</th><th>Пример</th><th class="nowrap">Юниты</th></tr></thead>
+  <tbody>
+    <tr><td>Неопределённые артикли</td><td>un, uno, una, un'</td><td lang="it">___ isola → un'</td><td>1, 4, 8, 12, 20</td></tr>
+    <tr><td>Определённые артикли, ед. ч.</td><td>il, lo, la, l'</td><td lang="it">___ specchio → lo</td><td>9, 12, 29</td></tr>
+    <tr><td>Определённые артикли, мн. ч.</td><td>i, gli, le</td><td lang="it">___ orologi → gli</td><td>11, 21, 22</td></tr>
+    <tr><td>Множественное число</td><td><span class="nw">-o → -i</span>, <span class="nw">-a → -e</span>, <span class="nw">-e → -i</span>, <span class="nw">-go → -ghi</span>, неизменяемые, исключения</td><td lang="it">il fungo → i funghi</td><td>8, 11, 35, 42</td></tr>
+    <tr><td>Согласование прилагательных</td><td>Род и число</td><td lang="it">La gonna è ___ (bianco) → bianca</td><td>5, 9, 11, 18</td></tr>
+    <tr><td>essere и avere</td><td>Формы по лицам</td><td lang="it">Noi ___ (avere) un cane → abbiamo</td><td>2, 3, 4, 5</td></tr>
+    <tr><td>Глаголы на <span class="nw">-are</span></td><td>Формы по лицам</td><td lang="it">Loro ___ (giocare) a calcio → giocano</td><td>7, 14, 15, 16, 17</td></tr>
+    <tr><td>Глаголы на <span class="nw">-ere</span></td><td>Формы по лицам</td><td lang="it">Voi ___ (prendere) il treno → prendete</td><td>32, 33</td></tr>
+    <tr><td>Глаголы на <span class="nw">-ire</span> и <span class="nw">-isc-</span></td><td>Формы по лицам</td><td lang="it">Io ___ (preferire) il tè → preferisco</td><td>19, 34, 35</td></tr>
+    <tr><td>Неправильные глаголы</td><td>volere, dovere, potere, fare, andare, stare, vorrei</td><td lang="it">Tu ___ (dovere) studiare → devi</td><td>18, 22, 25, 29, 32, 36, 38, 44</td></tr>
+    <tr><td>Притяжательные</td><td>mio, tuo, suo, nostro, vostro; с родственником — без артикля</td><td lang="it">___ padre (my) → mio</td><td>13, 23–26, 29–31</td></tr>
+    <tr><td>Предлоги a и in</td><td>Города, страны, регионы, транспорт</td><td lang="it">Vado ___ Svizzera → in</td><td>7, 16, 27, 28, 35, 37, 38</td></tr>
+    <tr><td>c'è и ci sono</td><td>Один предмет или несколько</td><td lang="it">___ tre mele → ci sono</td><td>6, 8</td></tr>
+    <tr><td>piacere</td><td>piace, piacciono, piace + инфинитив</td><td lang="it">Mi ___ i dizionari → piacciono</td><td>39, 40</td></tr>
+    <tr><td>Указательные</td><td>questo, quel, quello, quell', quei, quegli</td><td lang="it">___ zaino (that) → quello</td><td>41, 42, 43</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Остальные темы гайдбуков — отрицание <span class="it" lang="it">non</span>, порядок слов в вопросах, <span class="it" lang="it">con</span>, <span class="it" lang="it">perché</span> — тренируются в переводе: фразы банка помечены этими темами.</p>
+
+<p><b>Генератору нужен словарь исключений.</b> По одним правилам он ошибается:</p>
+<ul class="dodont">
+  <li class="dont"><span class="it" lang="it">il problema → le probleme</span>; правильно <span class="it" lang="it">i problemi</span>.</li>
+  <li class="dont"><span class="it" lang="it">il bar → i bari</span>; правильно <span class="it" lang="it">i bar</span>.</li>
+  <li class="dont"><span class="it" lang="it">l'uovo → gli uovi</span>; правильно <span class="it" lang="it">le uova</span>.</li>
+</ul>
+<p>Список того, что зашить в код, — в <a href="#refdata">разделе 7.3</a>.</p>
+</section>
+
+<!-- 4 -->
+<section id="session">
+<h2>4. Сессия рассчитана на 5 минут</h2>
+
+<p><b>Размер сессии — по скорости ученика.</b> В первой сессии режима приложение даёт стартовое число заданий: словарный запас — 20, active recall — 15, грамматика — 15, перевод — 10. Дальше оно делит 300 секунд на среднее время одного задания в этом режиме за последние три сессии, вместе с разбором ответа. Например, если фраза в среднем занимает 25 секунд, в сессии перевода будет 12 фраз. Границы — от 8 до 30 заданий.</p>
+
+<p><b>Таймер не обрывает задание.</b> 5 минут задают размер сессии, а не жёсткий лимит: последнее задание ученик дорешивает.</p>
+
+<p><b>Ошибка возвращается в той же сессии.</b> Задание с ошибкой или «почти» приходит снова через 3–5 заданий. Вторая ошибка — ещё один повтор в конце сессии. После третьей приложение показывает ответ и идёт дальше: задание уже в группе «Хромает» и придёт в следующих сессиях.</p>
+
+<p><b>Итог.</b> Экран итога показывает, сколько заданий решено верно, сколько длилась сессия, все ошибки с правильными ответами и самое слабое место. Три кнопки: «Ещё 5 минут» — та же секция и режим, «Только ошибки» — сессия из сегодняшних ошибок, «Сменить режим».</p>
+
+<p><b>Лимитов нет.</b> Даже если по расписанию повторять нечего, приложение соберёт сессию из заданий с самым низким уровнем и из тех, что давно не встречались.</p>
+
+<p><b>Каждый ответ сохраняется сразу.</b> Ученик закрыл приложение посреди сессии — отвеченные задания уже учтены.</p>
+</section>
+
+<!-- 5 -->
+<section id="priority">
+<h2>5. Приложение чаще даёт то, что хромает</h2>
+
+<p>Приложение записывает каждый ответ и по этим записям решает, что дать в следующей сессии. Так 5 минут уходят на слабые места, а не на то, что ученик и так знает.</p>
+
+<p><b>Что записывается.</b> По каждому элементу: попытки, верные ответы, «почти» и ошибки, последние 5 результатов, среднее время ответа, дата последнего ответа, уровень знания и дата следующего повторения. Элементы трёх видов:</p>
+<ul>
+  <li><b>Слово</b> — отдельно в «Словарном запасе» и в «Active recall»: узнать слово проще, чем вспомнить.</li>
+  <li><b>Концепция и частное правило</b> — в грамматике. В концепции «Определённые артикли, ед. ч.» отдельно считаются <span class="it" lang="it">il</span>, <span class="it" lang="it">lo</span>, <span class="it" lang="it">la</span> и <span class="it" lang="it">l'</span>. Если ученик путается только в <span class="it" lang="it">lo</span>, приложение даёт больше слов на z и на s + согласная, а не все артикли подряд.</li>
+  <li><b>Фраза</b> — в переводе. Ошибка засчитывается фразе и её темам. Если по сравнению с правильным ответом видно, в каком слове ошибка, — то и этому слову.</li>
+</ul>
+
+<h3>Уровень знания: от 0 до 5</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Уровень</th><th>Что значит</th><th>Когда элемент придёт снова</th></tr></thead>
+  <tbody>
+    <tr><td>0 · не тренировали</td><td>Слово пройдено в Duolingo, в тренажёре ещё не встречалось</td><td>Когда дойдёт очередь</td></tr>
+    <tr><td>1 · хромает</td><td>Последний ответ — ошибка</td><td>В ближайшей сессии</td></tr>
+    <tr><td>2</td><td>1 верный ответ подряд</td><td>Через день</td></tr>
+    <tr><td>3</td><td>2 верных подряд</td><td>Через 3 дня</td></tr>
+    <tr><td>4</td><td>3 верных подряд</td><td>Через неделю</td></tr>
+    <tr><td>5 · выучено</td><td>4 верных подряд, последний — быстрый</td><td>Через 3 недели</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><b>Как меняется уровень:</b></p>
+<ul>
+  <li>Верно и быстро — уровень +1.</li>
+  <li>Верно, но медленно — +1, но не выше 4. «Выучено» ставится только за быстрый ответ: так приложение тренирует не только точность, но и скорость.</li>
+  <li>«Почти» — уровень не меняется.</li>
+  <li>Ошибка или «Не знаю» — уровень 1.</li>
+  <li>Верный ответ после ошибки в той же сессии уровень не поднимает: элемент просто закрыт на сегодня.</li>
+</ul>
+
+<p><b>Что значит «быстро».</b> Стартовые пороги ниже, в настройках их можно поменять:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Задание</th><th>Быстро — не дольше</th></tr></thead>
+  <tbody>
+    <tr><td>Выбор из вариантов</td><td>4 секунд</td></tr>
+    <tr><td>Слово или форма с клавиатуры</td><td>6 секунд</td></tr>
+    <tr><td>Фраза</td><td>3 секунд плюс 2 секунды на слово: фраза из 6 слов — 15 секунд</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="example">
+  <div class="tag">Пример: путь слова lo zaino</div>
+  <p>Понедельник, active recall: ученик пишет <span class="it" lang="it">il zaino</span> — ошибка, уровень 1. Через четыре задания слово возвращается, ученик пишет верно — на сегодня закрыто, уровень остаётся 1. Вторник: верно за 3 секунды — уровень 2, следующий показ в среду. Среда: верно — уровень 3, следующий показ в субботу.</p>
+</div>
+
+<h3>Как собирается сессия</h3>
+<p>Приложение берёт элементы выбранной секции и режима и заполняет сессию из четырёх групп по порядку:</p>
+<ol>
+  <li><b>Хромает</b> — уровень 1 или 2 ошибки в последних 5 попытках. До половины сессии.</li>
+  <li><b>Пора повторить</b> — подошла дата повторения. До 30% сессии.</li>
+  <li><b>Не тренировали</b> — уровень 0. До 20% сессии.</li>
+  <li><b>Добор</b> — если первых трёх групп не хватило: элементы с самым низким уровнем и давно не встречавшиеся.</li>
+</ol>
+<p>Если в группе меньше элементов, чем положено, свободные места переходят следующей группе. Внутри сессии задания перемешаны, одна концепция — не больше двух раз подряд.</p>
+<div class="example">
+  <div class="tag">Пример</div>
+  <p>Сессия перевода на 10 фраз. Хромающих фраз всего 2 — приложение берёт обе, а 3 свободных места отдаёт повторению. Итог: 2 хромающие, 6 на повторение и 2 из тех, что ученик ещё не тренировал.</p>
+</div>
+
+<p><b>Экран «Хромает»</b> показывает слабые места по словам и концепциям: сколько ошибок в последних попытках и когда была последняя. Например: «Артикль lo — 4 ошибки из 10, последняя вчера». Кнопка «Тренировать» запускает сессию по этому месту.</p>
+</section>
+
+<!-- 6 -->
+<section id="check">
+<h2>6. Проверка ответа: верно, почти или ошибка</h2>
+
+<p>Ответ получает одну из трёх оценок. «Почти» — когда ученик знает слово, но ошибся в написании: задание вернётся в сессии, но уровень не упадёт.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Правило</th><th>Ответ ученика</th><th>Оценка</th></tr></thead>
+  <tbody>
+    <tr><td>Регистр, лишние пробелы и знак в конце не важны</td><td lang="it">dov'è IL camerino</td><td><span class="badge b-ok">✓ верно</span></td></tr>
+    <tr><td>Апострофы ’ и ' — одно и то же</td><td lang="it">Dov’è il camerino?</td><td><span class="badge b-ok">✓ верно</span></td></tr>
+    <tr><td>Подлежащее можно опустить</td><td><span lang="it">Io sono di Milano</span> и <span lang="it">Sono di Milano</span></td><td><span class="badge b-ok">✓ оба верно</span></td></tr>
+    <tr><td>Синонимы из пройденного засчитываются; в программе 6 таких пар</td><td>«now» → <span lang="it">ora</span> или <span lang="it">adesso</span></td><td><span class="badge b-ok">✓ оба верно</span></td></tr>
+    <tr><td>Ударение обязательно</td><td><span lang="it">Lui e di Roma</span> вместо <span lang="it">Lui è di Roma</span></td><td><span class="badge b-warn">≈ почти</span> подсказка: «проверьте ударение: è»</td></tr>
+    <tr><td>Одна опечатка в слове от 5 букв — почти</td><td><span lang="it">apartamento</span> вместо <span lang="it">appartamento</span></td><td><span class="badge b-warn">≈ почти</span></td></tr>
+    <tr><td>У существительного артикль обязателен</td><td><span lang="it">ombrello</span> вместо <span lang="it">l'ombrello</span></td><td><span class="badge b-warn">≈ почти</span> подсказка: «не хватает артикля»</td></tr>
+    <tr><td>Другая форма слова — ошибка, а не опечатка</td><td><span lang="it">La giacca è rosso</span> вместо <span lang="it">rossa</span></td><td><span class="badge b-bad">✗ ошибка</span></td></tr>
+    <tr><td>Неверный артикль, форма или предлог — ошибка</td><td><span lang="it">il zaino</span>; <span lang="it">Sono da Milano</span></td><td><span class="badge b-bad">✗ ошибка</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><b>Опечатка или ошибка.</b> Если неверно написанное слово само есть в словаре форм — например, <span class="it" lang="it">rosso</span> вместо <span class="it" lang="it">rossa</span>, — это грамматическая ошибка, а не опечатка. Грамматику не прощаем.</p>
+
+<p><b>После проверки</b> приложение показывает правильный ответ и подсвечивает, чем от него отличается ответ ученика: лишнее, пропущенное, неверное. Затем озвучивает итальянский вариант, чтобы звук связывался с написанием. Для грамматики добавляет правило в одну строку.</p>
+</section>
+
+<!-- 7 -->
+<section id="data">
+<h2>7. Данные: программа курса есть, банк фраз нужно сделать</h2>
+
+<h3>7.1. Программа курса — готова</h3>
+<p>Файл <code>italian_duolingo_curriculum.json</code> выгружен из аккаунта ученика 1 декабря 2026. В нём:</p>
+<ul>
+  <li>8 секций курса с уровнями — от вводного до B2;</li>
+  <li>70 юнитов секций 1–3: название, статус, ссылка на гайдбук;</li>
+  <li>для пройденных юнитов 1–43 и текущего, 44-го, — 802 слова: написание, часть речи, род и число у существительных, инфинитив у глагольных форм, перевод на английский и русский;</li>
+  <li>101 грамматическая тема: правило, таблица, примеры с переводом. 83 темы взяты из гайдбуков Duolingo, 18 видны по новым словам юнитов.</li>
+</ul>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Секция</th><th>Юниты с данными</th><th>Слова</th><th>Грамматические темы</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Intro</td><td>1–10</td><td>147</td><td>22</td></tr>
+    <tr><td>2 · A1</td><td>11–40</td><td>575</td><td>70</td></tr>
+    <tr><td>3 · A1</td><td>41–44</td><td>80</td><td>9</td></tr>
+    <tr><th>Всего</th><th>44</th><th>802</th><th>101</th></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Каждое слово привязано к юниту, где Duolingo засчитал его впервые, и не повторяется в других юнитах. Текущий юнит входит в тренировку: Duolingo уже засчитал его слова. Пример записи:</p>
+<pre><code>{ "it": "zaino", "pos": "noun", "gender": "m", "en": "backpack", "ru": "рюкзак" }</code></pre>
+
+<h3>7.2. Банк фраз для перевода — сделать</h3>
+<p>Нужен файл <code>sentences.json</code>: по 30 фраз на каждый пройденный юнит, около 1300 фраз. Фразы готовит ИИ по файлу программы, скрипт проверяет, ученик выборочно вычитывает.</p>
+<p><b>Требования к фразе:</b></p>
+<ul>
+  <li>слова — только из юнитов до своего включительно, в любой форме, плюс служебные слова: <span class="it" lang="it">parla</span> допустимо, потому что <span class="it" lang="it">parlare</span> пройден;</li>
+  <li>грамматика — тоже не дальше своего юнита;</li>
+  <li>3–9 слов, бытовые ситуации по темам юнитов;</li>
+  <li>английская фраза однозначна: где нужно, есть пометки (pl.), (formal), (f.);</li>
+  <li>1–5 правильных итальянских вариантов: другой порядок слов, синонимы;</li>
+  <li>темы и слова фразы перечислены в полях <code>concepts</code> и <code>words</code>.</li>
+</ul>
+<pre><code>{
+  "id": "u26-07",
+  "unit": 26,
+  "en": "My father is tall.",
+  "it": ["Mio padre è alto."],
+  "concepts": ["possessives"],
+  "words": ["padre", "alto", "è"]
+}</code></pre>
+<p><b>Скрипт проверки</b> разбивает каждую итальянскую фразу на слова и ищет каждое в словаре форм — пройденных словах и их формах, построенных генераторами. Неизвестное слово — фраза в брак:</p>
+<ul class="dodont">
+  <li class="dont">Фраза юнита 10 <span class="it" lang="it">Il mio zaino è nuovo</span>: <span class="it" lang="it">zaino</span> и <span class="it" lang="it">nuovo</span> вводятся в юните 12, <span class="it" lang="it">mio</span> — в 13-м.</li>
+  <li class="do">Фраза юнита 26 <span class="it" lang="it">Mio padre è alto</span>: <span class="it" lang="it">è</span> — из юнита 5, <span class="it" lang="it">alto</span> — из 25-го, <span class="it" lang="it">padre</span> — из 26-го.</li>
+</ul>
+
+<h3 id="refdata">7.3. Справочные данные для генераторов — зашить в код</h3>
+<ul>
+  <li>окончания правильных глаголов на <span class="nw">-are</span>, <span class="nw">-ere</span>, <span class="nw">-ire</span> и <span class="nw">-isc-</span>;</li>
+  <li>таблицы неправильных глаголов: essere, avere, stare, fare, andare, volere, dovere, potere и условные формы volere — vorrei, vorresti, vorrebbe…;</li>
+  <li>исключения множественного числа: problema → problemi, uovo → uova, неизменяемые слова — bar, città, caffè, foto…;</li>
+  <li>родственники для притяжательных без артикля: padre, madre, fratello, sorella, figlio, figlia, nonno, nonna, zio, zia, cugino, cugina, marito, moglie, nipote;</li>
+  <li>города и страны для предлогов a и in: Roma, Milano, Berlino, Italia, Svizzera, Sicilia…</li>
+</ul>
+
+<h3>7.4. Прогресс — на устройстве</h3>
+<p>Прогресс хранится в браузере, в IndexedDB. Экспорт сохраняет его в файл, импорт восстанавливает: так прогресс переносится на другое устройство и не пропадает, если очистить браузер. Пример записи:</p>
+<pre><code>{
+  "id": "word:zaino:recall",
+  "level": 1,
+  "attempts": 6, "correct": 4, "almost": 1, "wrong": 1,
+  "last5": ["ok", "ok", "almost", "ok", "wrong"],
+  "avgMs": 5400,
+  "lastAt": "2026-12-01T19:40",
+  "dueAt": "2026-12-01T19:40"
+}</code></pre>
+
+<h3>7.5. Обновление после новых юнитов в Duolingo</h3>
+<p>Ученик прошёл новые юниты — файл программы выгружается заново и загружается в настройках. Прогресс сохраняется: слово узнаётся по итальянскому написанию, тема — по номеру юнита и порядку, фраза — по <code>id</code>. Для новых юнитов в банк дописываются фразы.</p>
+</section>
+
+<!-- 8 -->
+<section id="screens">
+<h2>8. Экраны</h2>
+<ol>
+  <li><b>Старт.</b> Выбор секции: 1, 2, 3 или «Всё пройденное»; секции без пройденных юнитов не показываются. Выбор режима: 4 карточки с подписью, что тренирует режим. Кнопка «Начать — 5 минут». Ниже — три самых слабых места и сколько элементов пора повторить. Приложение запоминает последний выбор, поэтому следующая тренировка начинается в один клик.</li>
+  <li><b>Задание.</b> Сверху — номер задания и полоса прогресса сессии. В центре — задание, варианты или поле ввода, кнопки ударений, 🔊. Внизу — «Проверить» и «Не знаю». После ответа — оценка, правильный ответ с подсветкой отличий, в грамматике — правило; кнопка «Дальше».</li>
+  <li><b>Итог сессии.</b> Сколько верно, сколько длилась сессия, ошибки с правильными ответами, самое слабое место. Кнопки «Ещё 5 минут», «Только ошибки», «Сменить режим».</li>
+  <li><b>Прогресс.</b> По каждой секции — сколько слов и тем выучено и сколько в работе. Список «Хромает». История сессий. Среднее время на фразу в переводе по неделям — главный показатель скорости.</li>
+  <li><b>Справочник.</b> Грамматические темы по юнитам из файла программы: правило, таблица, примеры, ссылка на гайдбук Duolingo. Кнопка «Тренировать тему» запускает сессию грамматики по ней.</li>
+  <li><b>Настройки.</b> Длина сессии — 5 минут по умолчанию. Язык подсказки в active recall — английский или русский. Озвучка. Пороги «быстро». Экспорт и импорт прогресса. Загрузка нового файла программы.</li>
+</ol>
+<p><b>Всё работает с клавиатуры:</b> Enter — проверить и дальше, 1–4 — варианты ответа, Esc — выйти из сессии.</p>
+</section>
+
+<!-- 9 -->
+<section id="tech">
+<h2>9. Техника и допущения</h2>
+<p>Ученик не указал, на чём строить приложение. Ниже — допущения, чтобы ТЗ было полным. Любое можно поменять.</p>
+<ul>
+  <li><b>Веб-приложение (PWA).</b> Одна версия для телефона и ноутбука: открывается в браузере, ставится на главный экран, после первой загрузки работает без интернета. Стек — на выбор разработчика.</li>
+  <li><b>Без сервера и аккаунта.</b> Один ученик, данные на устройстве. Перенос — через экспорт и импорт.</li>
+  <li><b>Озвучка — встроенный синтез речи браузера</b> с итальянским голосом. Если такого голоса нет, кнопка 🔊 скрыта, остальное работает.</li>
+  <li><b>Подсказка в active recall — на английском,</b> как в курсе. Русский включается в настройках.</li>
+  <li><b>Пропущенное ударение — «почти», а не ошибка.</b> Для строгого режима — переключатель в настройках.</li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section id="out">
+<h2>10. Что не входит в первую версию</h2>
+<ul>
+  <li>Проверка устного ответа через микрофон.</li>
+  <li>Новые фразы от ИИ прямо во время тренировки и проверка свободного перевода через ИИ.</li>
+  <li>Синхронизация между устройствами.</li>
+  <li>Перевод на слух: услышал итальянскую фразу — перевёл.</li>
+  <li>Секции 4–8 — появятся по мере прохождения курса.</li>
+</ul>
+</section>
+
+<!-- 11 -->
+<section id="accept">
+<h2>11. Критерии приёмки</h2>
+<p>Первая версия готова, когда выполнено всё ниже.</p>
+<ul class="check">
+  <li><label><input type="checkbox"><span>Любое сочетание секции (1, 2, 3, «Всё пройденное») и режима запускает сессию.</span></label></li>
+  <li><label><input type="checkbox"><span>В секции 1 нет слов из секции 2: <span class="it" lang="it">zaino</span> из юнита 12 не встречается ни в одном задании.</span></label></li>
+  <li><label><input type="checkbox"><span>Первая сессия перевода — 10 фраз. После трёх сессий размер пересчитан по среднему времени ответа.</span></label></li>
+  <li><label><input type="checkbox"><span>Задание с ошибкой возвращается в той же сессии, не раньше чем через 3 задания.</span></label></li>
+  <li><label><input type="checkbox"><span>Ученик ответил <span class="it" lang="it">il zaino</span> — в следующей сессии active recall этой секции <span class="it" lang="it">lo zaino</span> стоит в группе «Хромает».</span></label></li>
+  <li><label><input type="checkbox"><span>Каждая строка таблицы из <a href="#check">раздела 6</a> даёт указанную оценку.</span></label></li>
+  <li><label><input type="checkbox"><span>Ответ <span class="it" lang="it">Il mio padre è alto</span> на «My father is tall» — ошибка, лишнее <span class="it" lang="it">Il</span> подсвечено.</span></label></li>
+  <li><label><input type="checkbox"><span>Генератор множественного числа даёт <span class="it" lang="it">i problemi</span>, <span class="it" lang="it">le uova</span>, <span class="it" lang="it">i bar</span>.</span></label></li>
+  <li><label><input type="checkbox"><span>Все фразы банка проходят скрипт проверки: ни одного слова из непройденных юнитов.</span></label></li>
+  <li><label><input type="checkbox"><span>Вкладку закрыли посреди сессии — отвеченные задания сохранены.</span></label></li>
+  <li><label><input type="checkbox"><span>Экспорт на ноутбуке и импорт на телефоне: уровни и история совпадают.</span></label></li>
+  <li><label><input type="checkbox"><span>После итога «Ещё 5 минут» запускает новую сессию одним нажатием; лимитов нет.</span></label></li>
+  <li><label><input type="checkbox"><span>Без интернета приложение открывается и работает.</span></label></li>
+  <li><label><input type="checkbox"><span>Кнопки à è é ì ò ù вставляют букву в позицию курсора.</span></label></li>
+</ul>
+</section>
+
+<footer>
+  Данные о курсе «Italian for English speakers» — из аккаунта Duolingo ученика на 1 декабря 2026, файл <code>italian_duolingo_curriculum.json</code>.
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Unit 22 · Report a problem
+We want to pay by credit card. | Vogliamo pagare con la carta di credito.
+Do you want to pay in cash? | Vuoi pagare in contanti?
+The watch is broken. | L'orologio è rotto.
+The phone is broken. | Il telefono è rotto.
+I'm looking for a bag. | Cerco una borsa.
+I want another sweater. | Voglio un altro maglione.
+Do you want another bag? | Vuoi un'altra borsa?
+There's a problem with the computer. | C'è un problema con il computer.
+The glasses are dirty. | Gli occhiali sono sporchi.
+Why do you want a new phone? | Perché vuoi un telefono nuovo? || Perché vuoi un nuovo telefono?
+Because the phone is broken. | Perché il telefono è rotto.
+The watches cost nine dollars. | Gli orologi costano nove dollari.
+They want to pay in cash. | Vogliono pagare in contanti.
+He wants a new computer. | Vuole un computer nuovo. || Vuole un nuovo computer.
+Do you want to pay by credit card? (pl.) | Volete pagare con la carta di credito?
+The shop assistant is kind. (f.) | La commessa è gentile.
+The shop assistant is looking for a shirt. | Il commesso cerca una camicia.
+I want one coffee, not two. | Voglio un caffè, non due.
+Seven euros or eight euros? | Sette euro o otto euro?
+The friends are here. | Gli amici sono qui.
+The entrances are there. | Le entrate sono lì.
+We're looking for the exit. | Cerchiamo l'uscita.
+The bag is dirty. | La borsa è sporca.
+Do you want another coffee? (pl.) | Volete un altro caffè?
+I'm looking for the glasses. | Cerco gli occhiali.
+The computers are expensive. | I computer sono cari.
+The phone isn't broken. | Il telefono non è rotto.
+Why are you sad? | Perché sei triste?
+Anna wants another watch. | Anna vuole un altro orologio.
+I'm looking for a cheap watch. | Cerco un orologio economico.

@@ -1,0 +1,31 @@
+# Unit 14 · Greet new classmates
+What's your name? | Come ti chiami?
+Do you speak Japanese? (pl.) | Parlate giapponese?
+I sing often. | Canto spesso.
+Do you dance often? (pl.) | Ballate spesso?
+I work at the university. | Lavoro all'università. || Lavoro in università.
+I teach history. | Insegno storia.
+I study biology. | Studio biologia.
+Do you work here? (pl.) | Lavorate qui?
+Do you live here? | Abiti qui?
+I live in a small apartment. | Abito in un appartamento piccolo. || Abito in un piccolo appartamento.
+Girls, do you speak English? | Ragazze, parlate inglese?
+Guys, do you study geography? | Ragazzi, studiate geografia?
+I'm a student. (f.) | Sono una studentessa. || Sono studentessa.
+I study history at the university. | Studio storia all'università. || Studio storia in università.
+Do you sing often? | Canti spesso?
+You speak Italian very well. (pl.) | Parlate italiano molto bene. || Parlate molto bene italiano.
+Do you teach music? (pl.) | Insegnate musica?
+I don't dance often. | Non ballo spesso.
+I live with my friend Marco. | Abito con il mio amico Marco.
+Do you work with Anna? (pl.) | Lavorate con Anna?
+I often study in the library. | Studio spesso in biblioteca.
+I teach Japanese at a school. | Insegno giapponese in una scuola.
+Where do you live? | Dove abiti?
+Where do you work? (pl.) | Dove lavorate?
+Do you speak French? (pl.) | Parlate francese?
+I sing and dance. | Canto e ballo.
+My university is big. | La mia università è grande.
+The girls are nice. | Le ragazze sono simpatiche.
+The guys are cheerful. | I ragazzi sono allegri.
+What's your name? I'm Sara. | Come ti chiami? Sono Sara.

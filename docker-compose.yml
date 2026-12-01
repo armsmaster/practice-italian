@@ -1,0 +1,10 @@
+# Local run: builds the image from source.
+#   docker compose up -d --build      → http://localhost:8080
+# Publishing to Docker Hub: scripts/release.sh (or .ps1) — see README.
+services:
+  web:
+    build: .
+    image: ${IMAGE:-armsmaster/practice-italian}:${TAG:-latest}
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped

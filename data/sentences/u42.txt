@@ -1,0 +1,31 @@
+# Unit 42 · Ask about food prices
+How much is that wine? | Quanto costa quel vino?
+How much is that oil? | Quanto costa quell'olio?
+That onion is big. | Quella cipolla è grande.
+I'd like that sugar. | Vorrei quello zucchero.
+I need two eggs. | Ho bisogno di due uova.
+The mushrooms are good. | I funghi sono buoni.
+Marco is vegetarian. | Marco è vegetariano.
+That salad is very good. | Quell'insalata è molto buona.
+How much is the melon? | Quanto costa il melone?
+I don't eat pork. | Non mangio carne di maiale. || Non mangio la carne di maiale.
+The eggs are in the fridge. | Le uova sono nel frigorifero. || Le uova sono in frigorifero.
+We need lemons and vinegar. | Abbiamo bisogno di limoni e aceto. || Abbiamo bisogno di limoni e di aceto.
+That melon is expensive. | Quel melone è caro.
+Vegetables are important. | La verdura è importante.
+That ingredient is strange. | Quell'ingrediente è strano.
+The lakes are beautiful. | I laghi sono belli.
+I'd like an egg, please. | Vorrei un uovo, per favore.
+How much are the mushrooms? | Quanto costano i funghi?
+That lemon is yellow. | Quel limone è giallo.
+I want that one. | Voglio quello. || Voglio quella.
+The oil is good. | L'olio è buono.
+Wine is expensive here. | Qui il vino è caro. || Il vino è caro qui.
+The salad is vegetarian. | L'insalata è vegetariana.
+I buy vegetables at the market. | Compro la verdura al mercato.
+The synagogues are old. | Le sinagoghe sono antiche. || Le sinagoghe sono vecchie.
+That vinegar is very good. | Quell'aceto è molto buono.
+How much is that onion? | Quanto costa quella cipolla?
+The eggs are white. | Le uova sono bianche.
+A melon and two lemons, please. | Un melone e due limoni, per favore.
+That wine is Italian. | Quel vino è italiano.

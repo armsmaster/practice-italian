@@ -1,0 +1,31 @@
+# Unit 5 · Describe personalities
+He is shy. | Lui è timido.
+She is shy. | Lei è timida.
+She is cheerful and nice. | Lei è allegra e simpatica.
+He is serious. | Lui è serio.
+She is serious. | Lei è seria.
+Marco is nice. | Marco è simpatico.
+Anna is nice. | Anna è simpatica.
+Is he cheerful? | Lui è allegro?
+Is she serious? | Lei è seria?
+He is nice and cheerful. | Lui è simpatico e allegro.
+She is shy, right? | Lei è timida, vero?
+So, is Luca serious? | Allora, Luca è serio?
+So, are you shy? | Allora, sei timido?
+Are you cheerful? (f.) | Sei allegra?
+Yes, I'm shy. | Sì, sono timido.
+No, I'm serious. (f.) | No, sono seria.
+Giulia is cheerful and nice. | Giulia è allegra e simpatica.
+Paolo is serious and shy. | Paolo è serio e timido.
+You're nice, Marco! | Sei simpatico, Marco!
+You're nice, Anna! | Sei simpatica, Anna!
+He is from Rome and he's nice. | Lui è di Roma ed è simpatico. || Lui è di Roma e è simpatico.
+She is from Milan, right? | Lei è di Milano, vero?
+Is he from Berlin? | Lui è di Berlino?
+He has a sister. | Lui ha una sorella.
+She has a brother. | Lei ha un fratello.
+So, how's it going? | Allora, come va?
+Sara is shy and serious. | Sara è timida e seria.
+A cheerful boy and a shy girl. | Un ragazzo allegro e una ragazza timida.
+A nice girl from Rome. | Una ragazza simpatica di Roma.
+He is cheerful, she is serious. | Lui è allegro, lei è seria.

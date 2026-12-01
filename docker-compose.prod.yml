@@ -1,0 +1,10 @@
+# Server: pulls the published image from Docker Hub, nothing is built here.
+#   docker compose -f docker-compose.prod.yml pull
+#   docker compose -f docker-compose.prod.yml up -d
+services:
+  web:
+    image: ${IMAGE:-armsmaster/practice-italian}:${TAG:-latest}
+    pull_policy: always
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
