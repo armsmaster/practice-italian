@@ -1,7 +1,7 @@
 # Build the image and push it to Docker Hub with two tags: latest and the git short sha.
-# Usage (PowerShell, after `docker login`):  ./scripts/release.ps1 [-Image armsmaster/practice-italian]
+# Usage (PowerShell, after `docker login`):  ./scripts/release.ps1 [-Image edwardgordin/practice-italian]
 param(
-  [string]$Image = $(if ($env:IMAGE) { $env:IMAGE } else { "armsmaster/practice-italian" }),
+  [string]$Image = $(if ($env:IMAGE) { $env:IMAGE } else { "edwardgordin/practice-italian" }),
   [string]$Platform = "linux/amd64"
 )
 $ErrorActionPreference = "Stop"

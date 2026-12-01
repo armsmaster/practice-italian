@@ -3,7 +3,7 @@
 #   docker compose -f docker-compose.prod.yml up -d
 services:
   web:
-    image: ${IMAGE:-armsmaster/practice-italian}:${TAG:-latest}
+    image: ${IMAGE:-edwardgordin/practice-italian}:${TAG:-latest}
     pull_policy: always
     ports:
       - "${PORT:-8080}:80"

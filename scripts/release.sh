@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # Build the image and push it to Docker Hub with two tags: latest and the git short sha.
-# Usage: IMAGE=armsmaster/practice-italian ./scripts/release.sh   (docker login first)
+# Usage: IMAGE=edwardgordin/practice-italian ./scripts/release.sh   (docker login first)
 set -eu
-IMAGE="${IMAGE:-armsmaster/practice-italian}"
+IMAGE="${IMAGE:-edwardgordin/practice-italian}"
 PLATFORM="${PLATFORM:-linux/amd64}"
 SHA="$(git rev-parse --short HEAD)"
 if [ -n "$(git status --porcelain)" ]; then

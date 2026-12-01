@@ -47,7 +47,7 @@ docker compose up -d --build     # http://localhost:8080 (порт меняет�
    ```
 
    Скрипт собирает образ `linux/amd64` и пушит два тега: `latest` и короткий sha коммита.
-   Репозиторий образа — `armsmaster/practice-italian`; другой задаётся параметром `-Image` / переменной `IMAGE`.
+   Репозиторий образа — `edwardgordin/practice-italian`; другой задаётся параметром `-Image` / переменной `IMAGE`.
 
 2. На сервере — папка с `docker-compose.prod.yml`, `scripts/deploy.sh` и (по желанию) `.env` по образцу `.env.example`:
 

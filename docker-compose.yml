@@ -4,7 +4,7 @@
 services:
   web:
     build: .
-    image: ${IMAGE:-armsmaster/practice-italian}:${TAG:-latest}
+    image: ${IMAGE:-edwardgordin/practice-italian}:${TAG:-latest}
     ports:
       - "${PORT:-8080}:80"
     restart: unless-stopped
