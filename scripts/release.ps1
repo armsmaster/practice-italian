@@ -6,7 +6,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $sha = (git rev-parse --short HEAD).Trim()
-if (git status --porcelain) { throw "Uncommitted changes — commit first so the tag $sha matches the code." }
+if (git status --porcelain) { throw "Uncommitted changes - commit first so the tag $sha matches the code." }
 docker buildx build --platform $Platform -t "${Image}:$sha" -t "${Image}:latest" --push .
 if ($LASTEXITCODE -ne 0) { throw "docker buildx build failed" }
 Write-Host "Pushed ${Image}:$sha and ${Image}:latest"
